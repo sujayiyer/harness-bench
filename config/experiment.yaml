@@ -1,0 +1,5 @@
+# Which harnesses x models x tasks x seeds to run (SPEC §9 M4).
+harnesses: [react, plan_execute, reflection]
+models: [qwen2.5-7b, llama3.2-3b, gemini-flash, groq-llama-70b]
+tasks: core          # 50 core tasks; "heldout" for the 10 held-out tasks
+seeds: [0, 1, 2]

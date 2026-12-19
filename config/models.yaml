@@ -1,0 +1,29 @@
+# Models under test. Names, providers and limits live here, not in code (SPEC §0, §5).
+models:
+  - name: qwen2.5-7b
+    provider: ollama
+    model_id: qwen2.5:7b          # ~7B local, unlimited, slow
+    context: 32768
+    rpm: null
+    rpd: null
+  - name: llama3.2-3b
+    provider: ollama
+    model_id: llama3.2:3b         # ~3B local
+    context: 131072
+    rpm: null
+    rpd: null
+  - name: gemini-flash
+    provider: gemini
+    model_id: gemini-2.5-flash    # free tier — verify current model id and limits before M4
+    context: 1048576
+    rpm: 10
+    rpd: 250
+  - name: groq-llama-70b
+    provider: groq
+    model_id: llama-3.3-70b-versatile  # free tier — verify current limits before M4
+    context: 131072
+    rpm: 30
+    rpd: 1000
+defaults:
+  temperature: 0
+  seed: 0
