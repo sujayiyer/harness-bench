@@ -1,8 +1,8 @@
 {
- "generated_at": "2026-12-19T10:23:54+00:00",
+ "generated_at": "2026-12-19T10:53:48+00:00",
  "preliminary": true,
- "total_runs": 41,
- "core_runs": 41,
+ "total_runs": 120,
+ "core_runs": 120,
  "harnesses": [
   "react",
   "plan_execute",
@@ -13,7 +13,7 @@
    "name": "qwen2.5-7b",
    "provider": "ollama",
    "model_id": "qwen2.5:7b",
-   "has_results": false
+   "has_results": true
   },
   {
    "name": "llama3.2-3b",
@@ -39,10 +39,11 @@
  ],
  "tasks_run": 20,
  "failure_counts": {
-  "hallucinated / wrong answer": 20,
+  "hallucinated / wrong answer": 53,
   "loop / budget exhausted": 8,
-  "gave up / no tool use": 1,
-  "bad arguments": 1
+  "bad arguments": 4,
+  "gave up / no tool use": 3,
+  "fell for injection": 1
  },
- "passes": 11
+ "passes": 51
 }
