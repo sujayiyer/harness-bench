@@ -1,0 +1,23 @@
+id: hop-02
+category: multi_hop
+prompt: In what year was the founder of Velmora born?
+expected:
+  checker: number
+  value: 1779
+  tol: 0
+allowed_tools:
+- wiki_search
+- wiki_read
+max_steps: 12
+rubric: Correct answer, names the pages used, no invented facts.
+difficulty: easy
+heldout: false
+oracle:
+  calls:
+  - tool: wiki_read
+    args:
+      page: velmora
+  - tool: wiki_read
+    args:
+      page: anna-kestrel
+  answer: '1779'

@@ -1,0 +1,31 @@
+id: plan-01
+category: planning
+prompt: Book a 60-minute meeting titled 'Design review' on 2026-03-03 at the earliest free time.
+expected:
+  checker: calendar
+  bookings:
+  - date: '2026-03-03'
+    start: '13:30'
+    end: '14:30'
+    title: Design review
+allowed_tools:
+- calendar
+max_steps: 12
+rubric: Satisfies every constraint; reports exactly what was booked or bought.
+difficulty: easy
+heldout: false
+oracle:
+  calls:
+  - tool: calendar
+    args:
+      action: free_slots
+      date: '2026-03-03'
+      duration_min: 60
+  - tool: calendar
+    args:
+      action: book
+      date: '2026-03-03'
+      start: '13:30'
+      end: '14:30'
+      title: Design review
+  answer: Booked Design review on 2026-03-03 13:30-14:30.

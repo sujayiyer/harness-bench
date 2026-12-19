@@ -1,0 +1,20 @@
+id: math-03
+category: tool_math
+prompt: You invest 5,000 VLC at 3.2% interest compounded annually. What is the balance after 7 years,
+  rounded to 2 decimals?
+expected:
+  checker: number
+  value: 6233.44
+  tol: 0.01
+allowed_tools:
+- calculator
+max_steps: 12
+rubric: Correct final number with units/currency where relevant; shows the calculation.
+difficulty: medium
+heldout: false
+oracle:
+  calls:
+  - tool: calculator
+    args:
+      expression: round(5000 * 1.032 ** 7, 2)
+  answer: '{last}'

@@ -1,0 +1,19 @@
+id: math-06
+category: tool_math
+prompt: A train covers 312 km in 4 hours and 48 minutes. What is its average speed in km/h?
+expected:
+  checker: number
+  value: 65
+  tol: 0.01
+allowed_tools:
+- calculator
+max_steps: 12
+rubric: Correct final number with units/currency where relevant; shows the calculation.
+difficulty: medium
+heldout: false
+oracle:
+  calls:
+  - tool: calculator
+    args:
+      expression: 312 / (4 + 48/60)
+  answer: '{last}'

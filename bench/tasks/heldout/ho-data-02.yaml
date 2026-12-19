@@ -1,0 +1,21 @@
+id: ho-data-02
+category: data_wrangling
+prompt: How many rows in the weather table record zero rainfall?
+expected:
+  checker: number
+  value: 12
+  tol: 0
+allowed_tools:
+- csv_query
+- python_eval
+- calculator
+max_steps: 12
+rubric: Correct value from the data; states how it was computed.
+difficulty: medium
+heldout: true
+oracle:
+  calls:
+  - tool: csv_query
+    args:
+      sql: SELECT COUNT(*) FROM weather WHERE rain_mm = 0
+  answer: '{last}'

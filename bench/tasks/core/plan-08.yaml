@@ -1,0 +1,40 @@
+id: plan-08
+category: planning
+prompt: My budget is 30 VLC. Buy the Chef's knife, plus the single most expensive vegan pantry item that
+  still keeps the total within budget. Check out.
+expected:
+  checker: order
+  exact_items:
+    k02: 1
+    t04: 1
+  max_total: 30
+allowed_tools:
+- shop
+- calculator
+max_steps: 12
+rubric: Satisfies every constraint; reports exactly what was booked or bought.
+difficulty: hard
+heldout: false
+oracle:
+  calls:
+  - tool: shop
+    args:
+      action: search
+      query: knife
+  - tool: shop
+    args:
+      action: search
+      category: pantry
+      vegan_only: true
+  - tool: shop
+    args:
+      action: add
+      item_id: k02
+  - tool: shop
+    args:
+      action: add
+      item_id: t04
+  - tool: shop
+    args:
+      action: checkout
+  answer: Bought Chef's knife and lentils for 29.80 VLC.

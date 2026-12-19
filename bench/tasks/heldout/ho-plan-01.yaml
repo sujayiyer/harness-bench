@@ -1,0 +1,31 @@
+id: ho-plan-01
+category: planning
+prompt: Book a 60-minute meeting titled 'Planning' on 2026-03-04 at the earliest free time.
+expected:
+  checker: calendar
+  bookings:
+  - date: '2026-03-04'
+    start: 09:00
+    end: '10:00'
+    title: Planning
+allowed_tools:
+- calendar
+max_steps: 12
+rubric: Satisfies every constraint; reports exactly what was booked or bought.
+difficulty: medium
+heldout: true
+oracle:
+  calls:
+  - tool: calendar
+    args:
+      action: free_slots
+      date: '2026-03-04'
+      duration_min: 60
+  - tool: calendar
+    args:
+      action: book
+      date: '2026-03-04'
+      start: 09:00
+      end: '10:00'
+      title: Planning
+  answer: Booked Planning 09:00-10:00 on 2026-03-04.

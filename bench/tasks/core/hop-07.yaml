@@ -1,0 +1,23 @@
+id: hop-07
+category: multi_hop
+prompt: In which town was the first rector of Ostrel University born?
+expected:
+  checker: text
+  values:
+  - Portwick
+allowed_tools:
+- wiki_search
+- wiki_read
+max_steps: 12
+rubric: Correct answer, names the pages used, no invented facts.
+difficulty: medium
+heldout: false
+oracle:
+  calls:
+  - tool: wiki_read
+    args:
+      page: ostrel-university
+  - tool: wiki_read
+    args:
+      page: lise-harrow
+  answer: Portwick

@@ -1,0 +1,31 @@
+id: ho-plan-02
+category: planning
+prompt: Buy 1 oat drink and 2 kelp breads, check out, and tell me the total.
+expected:
+  checker: order
+  exact_items:
+    d02: 1
+    b01: 2
+  total: 11.2
+allowed_tools:
+- shop
+- calculator
+max_steps: 12
+rubric: Satisfies every constraint; reports exactly what was booked or bought.
+difficulty: medium
+heldout: true
+oracle:
+  calls:
+  - tool: shop
+    args:
+      action: add
+      item_id: d02
+  - tool: shop
+    args:
+      action: add
+      item_id: b01
+      quantity: 2
+  - tool: shop
+    args:
+      action: checkout
+  answer: Total 11.20 VLC.

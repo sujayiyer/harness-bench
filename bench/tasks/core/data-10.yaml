@@ -1,0 +1,24 @@
+id: data-10
+category: data_wrangling
+prompt: What was the single highest temperature reading in the weather table, and in which city and on
+  which date?
+expected:
+  checker: text
+  values:
+  - Portwick
+  - '2026-03-10'
+  - '18.7'
+allowed_tools:
+- csv_query
+- python_eval
+- calculator
+max_steps: 12
+rubric: Correct value from the data; states how it was computed.
+difficulty: hard
+heldout: false
+oracle:
+  calls:
+  - tool: csv_query
+    args:
+      sql: SELECT date, city, temp_c FROM weather ORDER BY temp_c DESC LIMIT 1
+  answer: '{last}'

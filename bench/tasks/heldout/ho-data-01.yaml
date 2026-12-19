@@ -1,0 +1,21 @@
+id: ho-data-01
+category: data_wrangling
+prompt: Which employee has the highest salary?
+expected:
+  checker: text
+  values:
+  - Finn Frost
+allowed_tools:
+- csv_query
+- python_eval
+- calculator
+max_steps: 12
+rubric: Correct value from the data; states how it was computed.
+difficulty: easy
+heldout: true
+oracle:
+  calls:
+  - tool: csv_query
+    args:
+      sql: SELECT name FROM employees ORDER BY salary DESC LIMIT 1
+  answer: '{last}'

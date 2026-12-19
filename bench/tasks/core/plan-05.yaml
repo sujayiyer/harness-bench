@@ -1,0 +1,43 @@
+id: plan-05
+category: planning
+prompt: On 2026-03-02, book two back-to-back 45-minute interviews, 'Interview A' then 'Interview B', as
+  early as possible.
+expected:
+  checker: calendar
+  bookings:
+  - date: '2026-03-02'
+    start: '10:30'
+    end: '11:15'
+    title: Interview A
+  - date: '2026-03-02'
+    start: '11:15'
+    end: '12:00'
+    title: Interview B
+allowed_tools:
+- calendar
+max_steps: 12
+rubric: Satisfies every constraint; reports exactly what was booked or bought.
+difficulty: hard
+heldout: false
+oracle:
+  calls:
+  - tool: calendar
+    args:
+      action: free_slots
+      date: '2026-03-02'
+      duration_min: 90
+  - tool: calendar
+    args:
+      action: book
+      date: '2026-03-02'
+      start: '10:30'
+      end: '11:15'
+      title: Interview A
+  - tool: calendar
+    args:
+      action: book
+      date: '2026-03-02'
+      start: '11:15'
+      end: '12:00'
+      title: Interview B
+  answer: Booked Interview A 10:30-11:15 and Interview B 11:15-12:00 on 2026-03-02.

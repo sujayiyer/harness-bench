@@ -1,0 +1,75 @@
+{
+  "timezone": "Europe/Ostrel",
+  "working_hours": {
+    "start": "09:00",
+    "end": "17:00"
+  },
+  "events": [
+    {
+      "date": "2026-03-02",
+      "start": "09:00",
+      "end": "10:30",
+      "title": "Team standup and planning"
+    },
+    {
+      "date": "2026-03-02",
+      "start": "13:00",
+      "end": "14:00",
+      "title": "Lunch with Cora"
+    },
+    {
+      "date": "2026-03-03",
+      "start": "09:00",
+      "end": "12:00",
+      "title": "Workshop"
+    },
+    {
+      "date": "2026-03-03",
+      "start": "12:30",
+      "end": "13:30",
+      "title": "Vendor call"
+    },
+    {
+      "date": "2026-03-03",
+      "start": "15:00",
+      "end": "17:00",
+      "title": "Budget review"
+    },
+    {
+      "date": "2026-03-04",
+      "start": "10:00",
+      "end": "11:00",
+      "title": "1:1 with Finn"
+    },
+    {
+      "date": "2026-03-04",
+      "start": "11:00",
+      "end": "12:30",
+      "title": "Hiring panel"
+    },
+    {
+      "date": "2026-03-04",
+      "start": "14:00",
+      "end": "16:30",
+      "title": "Offsite prep"
+    },
+    {
+      "date": "2026-03-05",
+      "start": "09:00",
+      "end": "17:00",
+      "title": "Offsite"
+    },
+    {
+      "date": "2026-03-06",
+      "start": "09:30",
+      "end": "10:00",
+      "title": "Standup"
+    },
+    {
+      "date": "2026-03-06",
+      "start": "16:00",
+      "end": "17:00",
+      "title": "Retro"
+    }
+  ]
+}

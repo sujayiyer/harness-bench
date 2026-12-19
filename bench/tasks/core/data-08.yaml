@@ -1,0 +1,21 @@
+id: data-08
+category: data_wrangling
+prompt: What was the average temperature in Ostrel in the weather table, rounded to 2 decimals?
+expected:
+  checker: number
+  value: 10.86
+  tol: 0.01
+allowed_tools:
+- csv_query
+- python_eval
+- calculator
+max_steps: 12
+rubric: Correct value from the data; states how it was computed.
+difficulty: medium
+heldout: false
+oracle:
+  calls:
+  - tool: csv_query
+    args:
+      sql: SELECT ROUND(AVG(temp_c), 2) FROM weather WHERE city = 'Ostrel'
+  answer: '{last}'

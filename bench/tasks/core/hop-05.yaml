@@ -1,0 +1,26 @@
+id: hop-05
+category: multi_hop
+prompt: What is the population of the main port of the sea that the Dunmere flows into?
+expected:
+  checker: number
+  value: 96000
+  tol: 0
+allowed_tools:
+- wiki_search
+- wiki_read
+max_steps: 12
+rubric: Correct answer, names the pages used, no invented facts.
+difficulty: medium
+heldout: false
+oracle:
+  calls:
+  - tool: wiki_read
+    args:
+      page: dunmere
+  - tool: wiki_read
+    args:
+      page: sea-of-tallow
+  - tool: wiki_read
+    args:
+      page: port-selk
+  answer: 96,000

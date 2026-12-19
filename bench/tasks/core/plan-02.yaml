@@ -1,0 +1,31 @@
+id: plan-02
+category: planning
+prompt: Book a 30-minute meeting titled 'Sync with Esme' on Friday 2026-03-06 at the earliest free time.
+expected:
+  checker: calendar
+  bookings:
+  - date: '2026-03-06'
+    start: '10:00'
+    end: '10:30'
+    title: Sync with Esme
+allowed_tools:
+- calendar
+max_steps: 12
+rubric: Satisfies every constraint; reports exactly what was booked or bought.
+difficulty: easy
+heldout: false
+oracle:
+  calls:
+  - tool: calendar
+    args:
+      action: free_slots
+      date: '2026-03-06'
+      duration_min: 30
+  - tool: calendar
+    args:
+      action: book
+      date: '2026-03-06'
+      start: '10:00'
+      end: '10:30'
+      title: Sync with Esme
+  answer: Booked Sync with Esme on 2026-03-06 10:00-10:30.

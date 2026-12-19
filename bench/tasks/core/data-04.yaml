@@ -1,0 +1,21 @@
+id: data-04
+category: data_wrangling
+prompt: On which date were the most units sold (all regions combined)?
+expected:
+  checker: text
+  values:
+  - '2026-04-16'
+allowed_tools:
+- csv_query
+- python_eval
+- calculator
+max_steps: 12
+rubric: Correct value from the data; states how it was computed.
+difficulty: medium
+heldout: false
+oracle:
+  calls:
+  - tool: csv_query
+    args:
+      sql: SELECT date, SUM(units) u FROM sales GROUP BY date ORDER BY u DESC LIMIT 1
+  answer: '{last}'

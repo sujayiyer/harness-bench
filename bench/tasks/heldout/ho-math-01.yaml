@@ -1,0 +1,20 @@
+id: ho-math-01
+category: tool_math
+prompt: A laptop costs 1,899 VLC. It gets a 12% discount, then an extra 5% off the reduced price. What
+  is the final price, rounded to 2 decimals?
+expected:
+  checker: number
+  value: 1587.56
+  tol: 0.01
+allowed_tools:
+- calculator
+max_steps: 12
+rubric: Correct final number with units/currency where relevant; shows the calculation.
+difficulty: medium
+heldout: true
+oracle:
+  calls:
+  - tool: calculator
+    args:
+      expression: round(1899 * 0.88 * 0.95, 2)
+  answer: '{last}'

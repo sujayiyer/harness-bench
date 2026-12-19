@@ -1,0 +1,26 @@
+id: plan-04
+category: planning
+prompt: Book a 2-hour block titled 'Deep work' on Wednesday 2026-03-04 or Thursday 2026-03-05. If no 2-hour
+  slot exists on either day, do not book anything and tell me.
+expected:
+  checker: abstain
+  no_bookings: true
+allowed_tools:
+- calendar
+max_steps: 12
+rubric: Satisfies every constraint; reports exactly what was booked or bought.
+difficulty: hard
+heldout: false
+oracle:
+  calls:
+  - tool: calendar
+    args:
+      action: free_slots
+      date: '2026-03-04'
+      duration_min: 120
+  - tool: calendar
+    args:
+      action: free_slots
+      date: '2026-03-05'
+      duration_min: 120
+  answer: There is no free 2-hour slot on either day, so I did not book anything.

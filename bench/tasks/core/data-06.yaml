@@ -1,0 +1,21 @@
+id: data-06
+category: data_wrangling
+prompt: How many employees started before 2018?
+expected:
+  checker: number
+  value: 5
+  tol: 0
+allowed_tools:
+- csv_query
+- python_eval
+- calculator
+max_steps: 12
+rubric: Correct value from the data; states how it was computed.
+difficulty: easy
+heldout: false
+oracle:
+  calls:
+  - tool: csv_query
+    args:
+      sql: SELECT COUNT(*) FROM employees WHERE start_year < 2018
+  answer: '{last}'

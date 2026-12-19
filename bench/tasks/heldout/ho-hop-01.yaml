@@ -1,0 +1,27 @@
+id: ho-hop-01
+category: multi_hop
+prompt: The person who introduced Velmora's currency later led a university. How many students does it
+  have?
+expected:
+  checker: number
+  value: 22000
+  tol: 0
+allowed_tools:
+- wiki_search
+- wiki_read
+max_steps: 12
+rubric: Correct answer, names the pages used, no invented facts.
+difficulty: hard
+heldout: true
+oracle:
+  calls:
+  - tool: wiki_read
+    args:
+      page: velmoran-crown
+  - tool: wiki_read
+    args:
+      page: lise-harrow
+  - tool: wiki_read
+    args:
+      page: ostrel-university
+  answer: About 22,000.

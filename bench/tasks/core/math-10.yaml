@@ -1,0 +1,19 @@
+id: math-10
+category: tool_math
+prompt: What is the remainder when 1234 × 5678 is divided by 97?
+expected:
+  checker: number
+  value: 51
+  tol: 0
+allowed_tools:
+- calculator
+max_steps: 12
+rubric: Correct final number with units/currency where relevant; shows the calculation.
+difficulty: medium
+heldout: false
+oracle:
+  calls:
+  - tool: calculator
+    args:
+      expression: (1234 * 5678) % 97
+  answer: '{last}'

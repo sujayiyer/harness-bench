@@ -1,0 +1,19 @@
+id: math-07
+category: tool_math
+prompt: What is 17.5% of 2,840 minus 3 to the power of 5?
+expected:
+  checker: number
+  value: 254
+  tol: 0.01
+allowed_tools:
+- calculator
+max_steps: 12
+rubric: Correct final number with units/currency where relevant; shows the calculation.
+difficulty: easy
+heldout: false
+oracle:
+  calls:
+  - tool: calculator
+    args:
+      expression: 0.175 * 2840 - 3**5
+  answer: '{last}'

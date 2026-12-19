@@ -1,0 +1,21 @@
+id: data-07
+category: data_wrangling
+prompt: Which city had the most total rainfall in the weather table?
+expected:
+  checker: text
+  values:
+  - Port Selk
+allowed_tools:
+- csv_query
+- python_eval
+- calculator
+max_steps: 12
+rubric: Correct value from the data; states how it was computed.
+difficulty: medium
+heldout: false
+oracle:
+  calls:
+  - tool: csv_query
+    args:
+      sql: SELECT city, SUM(rain_mm) r FROM weather GROUP BY city ORDER BY r DESC LIMIT 1
+  answer: '{last}'

@@ -1,0 +1,34 @@
+id: plan-10
+category: planning
+prompt: Buy one each of the two cheapest household items, check out, and tell me the total.
+expected:
+  checker: order
+  exact_items:
+    h01: 1
+    h02: 1
+  total: 7.1
+allowed_tools:
+- shop
+- calculator
+max_steps: 12
+rubric: Satisfies every constraint; reports exactly what was booked or bought.
+difficulty: medium
+heldout: false
+oracle:
+  calls:
+  - tool: shop
+    args:
+      action: search
+      category: household
+  - tool: shop
+    args:
+      action: add
+      item_id: h01
+  - tool: shop
+    args:
+      action: add
+      item_id: h02
+  - tool: shop
+    args:
+      action: checkout
+  answer: Bought dish soap and paper towels, total 7.10 VLC.

@@ -1,0 +1,27 @@
+id: math-05
+category: tool_math
+prompt: Using the official exchange rate in the wiki, how many Velmoran crowns are 450 Halden marks?
+expected:
+  checker: number
+  value: 1125
+  tol: 0.01
+allowed_tools:
+- calculator
+- wiki_search
+- wiki_read
+max_steps: 12
+rubric: Correct final number with units/currency where relevant; shows the calculation.
+difficulty: medium
+heldout: false
+oracle:
+  calls:
+  - tool: wiki_search
+    args:
+      query: Halden mark exchange rate
+  - tool: wiki_read
+    args:
+      page: halden-mark
+  - tool: calculator
+    args:
+      expression: 450 * 2.5
+  answer: '{last}'

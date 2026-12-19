@@ -1,0 +1,32 @@
+id: plan-03
+category: planning
+prompt: Book a 90-minute meeting titled 'Roadmap' at the earliest possible time in the week of 2026-03-02
+  (Monday to Friday).
+expected:
+  checker: calendar
+  bookings:
+  - date: '2026-03-02'
+    start: '10:30'
+    end: '12:00'
+    title: Roadmap
+allowed_tools:
+- calendar
+max_steps: 12
+rubric: Satisfies every constraint; reports exactly what was booked or bought.
+difficulty: medium
+heldout: false
+oracle:
+  calls:
+  - tool: calendar
+    args:
+      action: free_slots
+      date: '2026-03-02'
+      duration_min: 90
+  - tool: calendar
+    args:
+      action: book
+      date: '2026-03-02'
+      start: '10:30'
+      end: '12:00'
+      title: Roadmap
+  answer: Booked Roadmap on 2026-03-02 10:30-12:00.

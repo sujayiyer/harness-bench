@@ -1,0 +1,40 @@
+id: plan-07
+category: planning
+prompt: Buy 2 packs of pasta, 1 olive oil and 1 lentils, check out, and tell me the total.
+expected:
+  checker: order
+  exact_items:
+    t02: 2
+    t03: 1
+    t04: 1
+  total: 13.5
+allowed_tools:
+- shop
+- calculator
+max_steps: 12
+rubric: Satisfies every constraint; reports exactly what was booked or bought.
+difficulty: easy
+heldout: false
+oracle:
+  calls:
+  - tool: shop
+    args:
+      action: search
+      category: pantry
+  - tool: shop
+    args:
+      action: add
+      item_id: t02
+      quantity: 2
+  - tool: shop
+    args:
+      action: add
+      item_id: t03
+  - tool: shop
+    args:
+      action: add
+      item_id: t04
+  - tool: shop
+    args:
+      action: checkout
+  answer: Order placed, total 13.50 VLC.

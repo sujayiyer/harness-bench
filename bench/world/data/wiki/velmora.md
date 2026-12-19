@@ -1,0 +1,2 @@
+# Velmora
+Velmora is a small island nation in the Sea of Tallow. Its capital is [[ostrel|Ostrel]]. The currency is the [[velmoran-crown|Velmoran crown]]. The national bird is the [[silver-heron|silver heron]]. Velmora was founded in 1812 by [[anna-kestrel|Anna Kestrel]]. Its western neighbour across the strait is the kingdom of [[halden|Halden]]. The national dish is described on [[velmoran-cuisine|Velmoran cuisine]].

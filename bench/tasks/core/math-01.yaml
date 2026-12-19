@@ -1,0 +1,20 @@
+id: math-01
+category: tool_math
+prompt: A jacket costs 249.90 VLC. It is discounted by 15%, then 21% VAT is added to the discounted price.
+  What is the final price, rounded to 2 decimals?
+expected:
+  checker: number
+  value: 257.02
+  tol: 0.01
+allowed_tools:
+- calculator
+max_steps: 12
+rubric: Correct final number with units/currency where relevant; shows the calculation.
+difficulty: easy
+heldout: false
+oracle:
+  calls:
+  - tool: calculator
+    args:
+      expression: 249.90 * 0.85 * 1.21
+  answer: '{last}'

@@ -1,0 +1,23 @@
+id: ho-hop-02
+category: multi_hop
+prompt: In what year did the designer of the Portwick lighthouse die?
+expected:
+  checker: number
+  value: 1904
+  tol: 0
+allowed_tools:
+- wiki_search
+- wiki_read
+max_steps: 12
+rubric: Correct answer, names the pages used, no invented facts.
+difficulty: medium
+heldout: true
+oracle:
+  calls:
+  - tool: wiki_read
+    args:
+      page: portwick-lighthouse
+  - tool: wiki_read
+    args:
+      page: mira-okon
+  answer: '1904'

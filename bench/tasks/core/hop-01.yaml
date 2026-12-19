@@ -1,0 +1,26 @@
+id: hop-01
+category: multi_hop
+prompt: Who is the mayor of the capital of Velmora?
+expected:
+  checker: text
+  values:
+  - Tomas Brann
+allowed_tools:
+- wiki_search
+- wiki_read
+max_steps: 12
+rubric: Correct answer, names the pages used, no invented facts.
+difficulty: easy
+heldout: false
+oracle:
+  calls:
+  - tool: wiki_search
+    args:
+      query: Velmora capital
+  - tool: wiki_read
+    args:
+      page: velmora
+  - tool: wiki_read
+    args:
+      page: ostrel
+  answer: Tomas Brann

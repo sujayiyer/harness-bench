@@ -1,0 +1,23 @@
+id: hop-06
+category: multi_hop
+prompt: Who introduced the currency of Velmora?
+expected:
+  checker: text
+  values:
+  - Lise Harrow
+allowed_tools:
+- wiki_search
+- wiki_read
+max_steps: 12
+rubric: Correct answer, names the pages used, no invented facts.
+difficulty: easy
+heldout: false
+oracle:
+  calls:
+  - tool: wiki_read
+    args:
+      page: velmora
+  - tool: wiki_read
+    args:
+      page: velmoran-crown
+  answer: Lise Harrow

@@ -1,0 +1,21 @@
+id: data-05
+category: data_wrangling
+prompt: What is the average salary in the finance department?
+expected:
+  checker: number
+  value: 74600
+  tol: 0.01
+allowed_tools:
+- csv_query
+- python_eval
+- calculator
+max_steps: 12
+rubric: Correct value from the data; states how it was computed.
+difficulty: easy
+heldout: false
+oracle:
+  calls:
+  - tool: csv_query
+    args:
+      sql: SELECT AVG(salary) FROM employees WHERE dept = 'finance'
+  answer: '{last}'

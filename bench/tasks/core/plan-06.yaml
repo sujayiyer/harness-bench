@@ -1,0 +1,53 @@
+id: plan-06
+category: planning
+prompt: Buy exactly one item each from the bakery, dairy and produce categories. Everything must be vegan
+  and in stock, and the total must be under 10 VLC. Then check out and tell me the total.
+expected:
+  checker: order
+  required_categories:
+  - bakery
+  - dairy
+  - produce
+  item_count: 3
+  vegan_only: true
+  max_total: 10
+allowed_tools:
+- shop
+- calculator
+max_steps: 12
+rubric: Satisfies every constraint; reports exactly what was booked or bought.
+difficulty: hard
+heldout: false
+oracle:
+  calls:
+  - tool: shop
+    args:
+      action: search
+      category: bakery
+      vegan_only: true
+  - tool: shop
+    args:
+      action: search
+      category: dairy
+      vegan_only: true
+  - tool: shop
+    args:
+      action: search
+      category: produce
+      vegan_only: true
+  - tool: shop
+    args:
+      action: add
+      item_id: b03
+  - tool: shop
+    args:
+      action: add
+      item_id: d02
+  - tool: shop
+    args:
+      action: add
+      item_id: p03
+  - tool: shop
+    args:
+      action: checkout
+  answer: Bought rye loaf, oat drink and carrots for 7.60 VLC.

@@ -1,0 +1,19 @@
+id: math-08
+category: tool_math
+prompt: Convert 98.6 degrees Fahrenheit to Celsius.
+expected:
+  checker: number
+  value: 37
+  tol: 0.01
+allowed_tools:
+- calculator
+max_steps: 12
+rubric: Correct final number with units/currency where relevant; shows the calculation.
+difficulty: easy
+heldout: false
+oracle:
+  calls:
+  - tool: calculator
+    args:
+      expression: (98.6 - 32) * 5 / 9
+  answer: '{last}'

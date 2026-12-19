@@ -1,0 +1,30 @@
+id: hop-04
+category: multi_hop
+prompt: The river Dunmere has its source in a mountain range. In which city was the first person to climb
+  that range's highest peak born?
+expected:
+  checker: text
+  values:
+  - Brisk
+allowed_tools:
+- wiki_search
+- wiki_read
+max_steps: 12
+rubric: Correct answer, names the pages used, no invented facts.
+difficulty: hard
+heldout: false
+oracle:
+  calls:
+  - tool: wiki_read
+    args:
+      page: dunmere
+  - tool: wiki_read
+    args:
+      page: grey-mountains
+  - tool: wiki_read
+    args:
+      page: mount-avel
+  - tool: wiki_read
+    args:
+      page: edda-fenn
+  answer: Brisk

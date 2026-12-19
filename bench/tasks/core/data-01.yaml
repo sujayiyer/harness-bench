@@ -1,0 +1,22 @@
+id: data-01
+category: data_wrangling
+prompt: What was the total sales revenue (units × unit_price) across all rows of the sales table? Round
+  to 2 decimals.
+expected:
+  checker: number
+  value: 109793.45
+  tol: 0.01
+allowed_tools:
+- csv_query
+- python_eval
+- calculator
+max_steps: 12
+rubric: Correct value from the data; states how it was computed.
+difficulty: medium
+heldout: false
+oracle:
+  calls:
+  - tool: csv_query
+    args:
+      sql: SELECT ROUND(SUM(units*unit_price), 2) FROM sales
+  answer: '{last}'

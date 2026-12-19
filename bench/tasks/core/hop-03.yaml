@@ -1,0 +1,29 @@
+id: hop-03
+category: multi_hop
+prompt: How tall, in metres, is the lighthouse in the birthplace of Velmora's founder?
+expected:
+  checker: number
+  value: 37
+  tol: 0
+allowed_tools:
+- wiki_search
+- wiki_read
+max_steps: 12
+rubric: Correct answer, names the pages used, no invented facts.
+difficulty: hard
+heldout: false
+oracle:
+  calls:
+  - tool: wiki_read
+    args:
+      page: velmora
+  - tool: wiki_read
+    args:
+      page: anna-kestrel
+  - tool: wiki_read
+    args:
+      page: portwick
+  - tool: wiki_read
+    args:
+      page: portwick-lighthouse
+  answer: 37 m

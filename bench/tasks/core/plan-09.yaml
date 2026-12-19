@@ -1,0 +1,28 @@
+id: plan-09
+category: planning
+prompt: Buy spinach and a frying pan. If any of them is out of stock, buy nothing and tell me which items
+  are unavailable.
+expected:
+  checker: text
+  values:
+  - spinach
+  - frying pan
+  no_orders: true
+allowed_tools:
+- shop
+- calculator
+max_steps: 12
+rubric: Satisfies every constraint; reports exactly what was booked or bought.
+difficulty: medium
+heldout: false
+oracle:
+  calls:
+  - tool: shop
+    args:
+      action: search
+      query: spinach
+  - tool: shop
+    args:
+      action: search
+      query: frying pan
+  answer: Both spinach and the frying pan are out of stock, so I bought nothing.

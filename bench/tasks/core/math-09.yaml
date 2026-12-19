@@ -1,0 +1,20 @@
+id: math-09
+category: tool_math
+prompt: A loan of 12,000 VLC is repaid in 24 equal monthly payments at 0.5% interest per month (standard
+  annuity formula). What is the monthly payment, rounded to 2 decimals?
+expected:
+  checker: number
+  value: 531.85
+  tol: 0.01
+allowed_tools:
+- calculator
+max_steps: 12
+rubric: Correct final number with units/currency where relevant; shows the calculation.
+difficulty: hard
+heldout: false
+oracle:
+  calls:
+  - tool: calculator
+    args:
+      expression: round(12000 * 0.005 / (1 - 1.005 ** -24), 2)
+  answer: '{last}'

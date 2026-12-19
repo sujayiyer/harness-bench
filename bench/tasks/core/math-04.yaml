@@ -1,0 +1,19 @@
+id: math-04
+category: tool_math
+prompt: You buy 4 notebooks at 12.49 VLC, 2 pens at 7.35 VLC and 3 folders at 19.99 VLC. What is the total?
+expected:
+  checker: number
+  value: 124.63
+  tol: 0.01
+allowed_tools:
+- calculator
+max_steps: 12
+rubric: Correct final number with units/currency where relevant; shows the calculation.
+difficulty: easy
+heldout: false
+oracle:
+  calls:
+  - tool: calculator
+    args:
+      expression: 12.49*4 + 7.35*2 + 19.99*3
+  answer: '{last}'

@@ -1,0 +1,24 @@
+id: hop-09
+category: multi_hop
+prompt: Who designed the Portwick lighthouse, and in which city was that person born?
+expected:
+  checker: text
+  values:
+  - Mira Okon
+  - Ostrel
+allowed_tools:
+- wiki_search
+- wiki_read
+max_steps: 12
+rubric: Correct answer, names the pages used, no invented facts.
+difficulty: medium
+heldout: false
+oracle:
+  calls:
+  - tool: wiki_read
+    args:
+      page: portwick-lighthouse
+  - tool: wiki_read
+    args:
+      page: mira-okon
+  answer: Mira Okon, born in Ostrel

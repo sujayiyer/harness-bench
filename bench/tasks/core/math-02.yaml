@@ -1,0 +1,19 @@
+id: math-02
+category: tool_math
+prompt: Convert 68 miles to kilometres (1 mile = 1.609344 km). Round to 2 decimals.
+expected:
+  checker: number
+  value: 109.44
+  tol: 0.01
+allowed_tools:
+- calculator
+max_steps: 12
+rubric: Correct final number with units/currency where relevant; shows the calculation.
+difficulty: easy
+heldout: false
+oracle:
+  calls:
+  - tool: calculator
+    args:
+      expression: 68 * 1.609344
+  answer: '{last}'

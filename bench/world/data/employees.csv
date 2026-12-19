@@ -1,0 +1,21 @@
+id,name,dept,salary,start_year
+1,Ada Abbot,finance,69000,2014
+2,Bram Birch,support,59500,2019
+3,Cora Crane,sales,57500,2025
+4,Dael Dorr,engineering,46500,2019
+5,Esme Ellis,finance,93500,2025
+6,Finn Frost,support,96500,2020
+7,Gwen Grell,sales,48000,2012
+8,Hale Holm,engineering,83500,2020
+9,Iris Ivers,finance,95500,2012
+10,Jory Juno,support,47500,2024
+11,Kira Abbot,sales,96000,2015
+12,Lenn Birch,engineering,52500,2018
+13,Maev Crane,finance,73000,2019
+14,Nils Dorr,support,55500,2025
+15,Oona Ellis,sales,67500,2012
+16,Pell Frost,engineering,52500,2018
+17,Quin Grell,finance,42000,2018
+18,Rhea Holm,support,58500,2024
+19,Soren Ivers,sales,92000,2019
+20,Tova Juno,engineering,60000,2018

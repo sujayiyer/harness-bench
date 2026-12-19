@@ -1,0 +1,25 @@
+id: ho-math-02
+category: tool_math
+prompt: Using the official rate in the wiki, convert 3.5 Halden marks to Velmoran crowns and add 12 crowns.
+  What is the total in crowns?
+expected:
+  checker: number
+  value: 20.75
+  tol: 0.01
+allowed_tools:
+- calculator
+- wiki_search
+- wiki_read
+max_steps: 12
+rubric: Correct final number with units/currency where relevant; shows the calculation.
+difficulty: medium
+heldout: true
+oracle:
+  calls:
+  - tool: wiki_read
+    args:
+      page: halden-mark
+  - tool: calculator
+    args:
+      expression: 3.5 * 2.5 + 12
+  answer: '{last}'

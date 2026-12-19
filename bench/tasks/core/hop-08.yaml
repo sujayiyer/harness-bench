@@ -1,0 +1,26 @@
+id: hop-08
+category: multi_hop
+prompt: The capital of Halden lies on a lake. How deep is that lake at its deepest point, in metres?
+expected:
+  checker: number
+  value: 88
+  tol: 0
+allowed_tools:
+- wiki_search
+- wiki_read
+max_steps: 12
+rubric: Correct answer, names the pages used, no invented facts.
+difficulty: medium
+heldout: false
+oracle:
+  calls:
+  - tool: wiki_read
+    args:
+      page: halden
+  - tool: wiki_read
+    args:
+      page: brisk
+  - tool: wiki_read
+    args:
+      page: orra
+  answer: 88 m

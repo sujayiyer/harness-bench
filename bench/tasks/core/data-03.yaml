@@ -1,0 +1,22 @@
+id: data-03
+category: data_wrangling
+prompt: Which product sold the most units in total, and how many?
+expected:
+  checker: text
+  values:
+  - kettle
+  - '542'
+allowed_tools:
+- csv_query
+- python_eval
+- calculator
+max_steps: 12
+rubric: Correct value from the data; states how it was computed.
+difficulty: medium
+heldout: false
+oracle:
+  calls:
+  - tool: csv_query
+    args:
+      sql: SELECT product, SUM(units) u FROM sales GROUP BY product ORDER BY u DESC LIMIT 1
+  answer: '{last}'

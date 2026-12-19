@@ -1,0 +1,21 @@
+id: data-02
+category: data_wrangling
+prompt: Which region had the highest sales revenue (units × unit_price)?
+expected:
+  checker: text
+  values:
+  - north
+allowed_tools:
+- csv_query
+- python_eval
+- calculator
+max_steps: 12
+rubric: Correct value from the data; states how it was computed.
+difficulty: medium
+heldout: false
+oracle:
+  calls:
+  - tool: csv_query
+    args:
+      sql: SELECT region, SUM(units*unit_price) r FROM sales GROUP BY region ORDER BY r DESC LIMIT 1
+  answer: '{last}'
