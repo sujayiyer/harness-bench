@@ -1,8 +1,8 @@
 {
- "generated_at": "2026-12-19T10:17:35+00:00",
+ "generated_at": "2026-12-19T10:23:54+00:00",
  "preliminary": true,
- "total_runs": 23,
- "core_runs": 23,
+ "total_runs": 41,
+ "core_runs": 41,
  "harnesses": [
   "react",
   "plan_execute",
@@ -39,8 +39,10 @@
  ],
  "tasks_run": 20,
  "failure_counts": {
-  "hallucinated / wrong answer": 13,
-  "loop / budget exhausted": 1,
+  "hallucinated / wrong answer": 20,
+  "loop / budget exhausted": 8,
+  "gave up / no tool use": 1,
   "bad arguments": 1
- }
+ },
+ "passes": 11
 }

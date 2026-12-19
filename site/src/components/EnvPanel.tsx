@@ -30,11 +30,6 @@ export default function EnvPanel() {
 
   return (
     <div className="envpanel">
-      <p className="small">
-        Enter your own keys to make a <code>.env</code> file for running the benchmark on your machine.
-        Everything stays in this browser tab: nothing is stored or sent.<sup><a href="#fn3" id="r3">3</a></sup> Local
-        Ollama models need no keys at all.
-      </p>
       <form onSubmit={(e) => e.preventDefault()} autoComplete="off">
         {FIELDS.map((f) => (
           <label key={f.key}>

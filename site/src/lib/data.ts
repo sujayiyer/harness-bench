@@ -2,7 +2,8 @@
 import leaderboardJson from "@/data/leaderboard.json";
 import heatmapJson from "@/data/heatmap.json";
 import categoriesJson from "@/data/categories.json";
-import failuresJson from "@/data/failures.json";
+import runsJson from "@/data/runs.json";
+import tasksJson from "@/data/tasks.json";
 import metaJson from "@/data/meta.json";
 
 export type Summary = {
@@ -16,20 +17,26 @@ export type TrajStep = {
   kind: "llm" | "tool"; node: string; content?: string | null; tool?: string | null;
   args?: Record<string, unknown> | null; output?: string | null;
 };
-export type Failure = {
+export type Run = {
   id: string; harness: string; model: string; task_id: string; seed: number; category: string;
-  prompt: string; answer: string; grader_reason: string; label: string; status: string; trajectory: TrajStep[];
+  prompt: string; answer: string; passed: boolean; grader_reason: string; label: string | null; status: string;
+  steps: number; tool_calls: number; tokens: number; latency_s: number; trajectory: TrajStep[];
+};
+export type TaskInfo = {
+  id: string; category: string; prompt: string; difficulty: string; allowed_tools: string[]; max_steps: number;
+  injection: boolean; heldout: boolean; checker: string; runs: number; passes: number;
 };
 export type Meta = {
   generated_at: string; preliminary: boolean; total_runs: number; core_runs: number;
   harnesses: string[]; models: { name: string; provider: string; model_id: string; has_results: boolean }[];
-  seeds: number[]; tasks_run: number; failure_counts: Record<string, number>;
+  seeds: number[]; tasks_run: number; failure_counts: Record<string, number>; passes: number;
 };
 
 export const leaderboard = leaderboardJson as Row[];
 export const heatmap = heatmapJson as HeatCell[];
 export const categories = categoriesJson as CategoryRow[];
-export const failures = failuresJson as Failure[];
+export const runs = runsJson as Run[];
+export const tasks = tasksJson as TaskInfo[];
 export const meta = metaJson as Meta;
 
 export const HARNESS_LABEL: Record<string, string> = {

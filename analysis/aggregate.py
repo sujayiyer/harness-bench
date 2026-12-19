@@ -16,7 +16,7 @@ from analysis.stats import bootstrap_ci
 from bench.harnesses import HARNESSES
 from bench.models import ROOT, model_specs
 from bench.runner import RUNS_DIR
-from bench.tasks import get_task
+from bench.tasks import get_task, load_tasks
 
 RESULTS = ROOT / "results"
 CATEGORIES = ["tool_math", "multi_hop", "data_wrangling", "planning", "restraint"]
@@ -97,14 +97,24 @@ def build(runs: list[dict]) -> dict[str, object]:
                                            **_summary(sub, spec.provider)})
     leaderboard.sort(key=lambda row: -row["success"])
 
-    failures = [{
+    run_list = [{
         "id": f"{r['harness']}|{r['model']}|{r['task_id']}|s{r['seed']}",
         "harness": r["harness"], "model": r["model"], "task_id": r["task_id"], "seed": r["seed"],
         "category": r["category"], "prompt": get_task(r["task_id"]).prompt, "answer": r["answer"],
-        "grader_reason": r["reason"], "label": failure_label(r), "status": r["status"],
+        "passed": r["passed"], "grader_reason": r["reason"], "status": r["status"],
+        "label": None if r["passed"] else failure_label(r),
+        "steps": r["llm_calls"], "tool_calls": r["tool_calls"], "tokens": r["tokens_in"] + r["tokens_out"],
+        "latency_s": r["latency_s"],
         "trajectory": [{k: s.get(k) for k in ("kind", "node", "content", "tool", "args", "output")}
                        for s in r["trajectory"]],
-    } for r in core if not r["passed"]]
+    } for r in core]
+    failures = [r for r in run_list if not r["passed"]]
+    tasks = [{"id": t.id, "category": t.category, "prompt": t.prompt, "difficulty": t.difficulty,
+              "allowed_tools": t.allowed_tools, "max_steps": t.max_steps, "injection": t.injection,
+              "heldout": t.heldout, "checker": t.expected["checker"],
+              "runs": sum(r["task_id"] == t.id for r in core),
+              "passes": sum(r["task_id"] == t.id and r["passed"] for r in core)}
+             for t in load_tasks("all")]
 
     run_models = sorted({r["model"] for r in runs})
     meta = {
@@ -117,9 +127,10 @@ def build(runs: list[dict]) -> dict[str, object]:
         "seeds": sorted({r["seed"] for r in runs}),
         "tasks_run": len({r["task_id"] for r in core}),
         "failure_counts": _counts(f["label"] for f in failures),
+        "passes": sum(r["passed"] for r in core),
     }
     return {"leaderboard": leaderboard, "heatmap": heatmap, "categories": categories,
-            "failures": failures, "meta": meta}
+            "runs": run_list, "tasks": tasks, "meta": meta}
 
 
 def _counts(labels) -> dict[str, int]:
@@ -136,7 +147,7 @@ def main() -> None:
         (RESULTS / f"{name}.json").write_text(json.dumps(value, indent=1) + "\n")
     m = data["meta"]
     print(f"wrote results/: {m['core_runs']} core runs, {len(data['leaderboard'])} leaderboard rows, "
-          f"{len(data['failures'])} failures")
+          f"{len(data['tasks'])} tasks")
 
 
 if __name__ == "__main__":
