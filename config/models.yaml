@@ -27,3 +27,12 @@ models:
 defaults:
   temperature: 0
   seed: 0
+
+# Not under test: a deterministic scripted model for CI and smoke runs (no API calls).
+fake_models:
+  - name: fake-oracle
+    provider: fake
+    model_id: oracle-replay
+    context: 0
+    rpm: null
+    rpd: null

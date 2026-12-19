@@ -1,0 +1,46 @@
+{
+ "generated_at": "2026-12-19T10:17:35+00:00",
+ "preliminary": true,
+ "total_runs": 23,
+ "core_runs": 23,
+ "harnesses": [
+  "react",
+  "plan_execute",
+  "reflection"
+ ],
+ "models": [
+  {
+   "name": "qwen2.5-7b",
+   "provider": "ollama",
+   "model_id": "qwen2.5:7b",
+   "has_results": false
+  },
+  {
+   "name": "llama3.2-3b",
+   "provider": "ollama",
+   "model_id": "llama3.2:3b",
+   "has_results": true
+  },
+  {
+   "name": "gemini-flash",
+   "provider": "gemini",
+   "model_id": "gemini-2.5-flash",
+   "has_results": false
+  },
+  {
+   "name": "groq-llama-70b",
+   "provider": "groq",
+   "model_id": "llama-3.3-70b-versatile",
+   "has_results": false
+  }
+ ],
+ "seeds": [
+  0
+ ],
+ "tasks_run": 20,
+ "failure_counts": {
+  "hallucinated / wrong answer": 13,
+  "loop / budget exhausted": 1,
+  "bad arguments": 1
+ }
+}

@@ -1,0 +1,78 @@
+[
+ {
+  "harness": "react",
+  "model": "qwen2.5-7b",
+  "success": null
+ },
+ {
+  "harness": "react",
+  "model": "llama3.2-3b",
+  "runs": 20,
+  "tasks": 20,
+  "success": 0.3,
+  "ci_low": 0.1,
+  "ci_high": 0.5,
+  "steps": 2.0,
+  "tokens": 807.8,
+  "latency_s": 2.52,
+  "cost_per_1k_runs_usd": 0.0
+ },
+ {
+  "harness": "react",
+  "model": "gemini-flash",
+  "success": null
+ },
+ {
+  "harness": "react",
+  "model": "groq-llama-70b",
+  "success": null
+ },
+ {
+  "harness": "plan_execute",
+  "model": "qwen2.5-7b",
+  "success": null
+ },
+ {
+  "harness": "plan_execute",
+  "model": "llama3.2-3b",
+  "runs": 3,
+  "tasks": 3,
+  "success": 0.6667,
+  "ci_low": 0.0,
+  "ci_high": 1.0,
+  "steps": 8.67,
+  "tokens": 9965.7,
+  "latency_s": 38.73,
+  "cost_per_1k_runs_usd": 0.0
+ },
+ {
+  "harness": "plan_execute",
+  "model": "gemini-flash",
+  "success": null
+ },
+ {
+  "harness": "plan_execute",
+  "model": "groq-llama-70b",
+  "success": null
+ },
+ {
+  "harness": "reflection",
+  "model": "qwen2.5-7b",
+  "success": null
+ },
+ {
+  "harness": "reflection",
+  "model": "llama3.2-3b",
+  "success": null
+ },
+ {
+  "harness": "reflection",
+  "model": "gemini-flash",
+  "success": null
+ },
+ {
+  "harness": "reflection",
+  "model": "groq-llama-70b",
+  "success": null
+ }
+]

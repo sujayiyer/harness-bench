@@ -6,7 +6,9 @@
     "dev": "next dev",
     "build": "next build",
     "start": "next start",
-    "lint": "eslint"
+    "lint": "eslint",
+    "prebuild": "node scripts/copy-results.mjs",
+    "predev": "node scripts/copy-results.mjs"
   },
   "dependencies": {
     "next": "16.5.3",
