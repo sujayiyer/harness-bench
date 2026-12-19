@@ -46,7 +46,7 @@ export default function Overview() {
 
       <div className="grid two">
         <Card title="Success by harness" subtitle="Core tasks, with 95% bootstrap confidence intervals">
-          <BarChart bars={keyBars} title="Success rate by model and harness" />
+          <BarChart bars={keyBars} order={meta.harnesses.map((h) => HARNESS_LABEL[h])} title="Success rate by model and harness" />
           <Legend labels={meta.harnesses.map((h) => HARNESS_LABEL[h])} />
         </Card>
         <Card title="Harness × model" subtitle="Hover a cell for its confidence interval and run count">
@@ -56,7 +56,7 @@ export default function Overview() {
 
       <div className="grid two">
         <Card title="By task category" subtitle="Average over the models run so far">
-          <BarChart bars={catBars} title="Success rate by category and harness" />
+          <BarChart bars={catBars} order={meta.harnesses.map((h) => HARNESS_LABEL[h])} title="Success rate by category and harness" />
           <Legend labels={meta.harnesses.map((h) => HARNESS_LABEL[h])} />
         </Card>
         <Card title="Why runs fail" subtitle={`${failTotal} failed runs, auto-labelled`}>

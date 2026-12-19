@@ -3,9 +3,10 @@ import { pct } from "@/lib/data";
 
 export type Bar = { group: string; label: string; value: number; lo?: number; hi?: number };
 
-export default function BarChart({ bars, title }: { bars: Bar[]; title: string }) {
+export default function BarChart({ bars, title, order }: { bars: Bar[]; title: string; order?: string[] }) {
   const groups = [...new Set(bars.map((b) => b.group))];
-  const labels = [...new Set(bars.map((b) => b.label))];
+  // Series order is fixed (and must match <Legend>), never derived from data order.
+  const labels = order ?? [...new Set(bars.map((b) => b.label))];
   const rowH = 18, gap = 14, left = 150, width = 640, plotW = width - left - 60;
   const height = groups.length * (labels.length * rowH + gap) + 30;
   const tones = ["var(--accent)", "#8aa3bb", "#c9d5e1"];
